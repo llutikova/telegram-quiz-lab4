@@ -30,3 +30,7 @@ finally { Remove-Item Env:TELEGRAM_BOT_TOKEN -ErrorAction SilentlyContinue }
 Под каждым русскоязычным вопросом четыре кнопки. При запуске бот загружает [questions.csv](questions.csv) через [GitHub REST API](https://docs.github.com/en/rest/repos/contents#get-repository-content). Если GitHub недоступен, бот выводит ошибку в терминал.
 
 Сложность и счёт хранятся в SQLite. Активный вопрос хранится в памяти. После перезапуска можно запросить новый. Игра идёт в личном чате с ботом.
+
+## Проверки
+
+Команда .\.venv\Scripts\python.exe -m unittest -v запускает тесты. Они проверяют загрузку CSV, обработку сбоя сети, ответы кнопками и сохранение счёта.
