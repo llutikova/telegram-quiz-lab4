@@ -31,6 +31,21 @@ finally { Remove-Item Env:TELEGRAM_BOT_TOKEN -ErrorAction SilentlyContinue }
 
 Сложность и счёт хранятся в SQLite. Активный вопрос хранится в памяти. После перезапуска можно запросить новый. Игра идёт в личном чате с ботом.
 
+## Анализ вопросов
+
+В [questions.csv](questions.csv) 36 русскоязычных вопросов. На каждую из трёх тем и каждый из трёх уровней сложности приходится по четыре вопроса. В таблице есть текст, ответ, три отвлекающих варианта и подсказка.
+
+Открой [блокнот в Google Colab](https://colab.research.google.com/github/llutikova/telegram-quiz-lab4/blob/main/analysis/quiz_analysis.ipynb) и выполни все ячейки. Для запуска анализа из PowerShell используй ту же виртуальную среду.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pip install -r analysis/requirements.txt
+.\.venv\Scripts\python.exe analysis/analyze.py
+~~~
+
+Медианная длина формулировки растёт с назначенной сложностью. Коэффициент Спирмена составил 0,943, двустороннее p-значение перестановочного теста — 0,0001. Это результат для составленного набора. Фактическую сложность для игроков можно оценить по их ответам.
+
+![Длина вопросов по уровням сложности](analysis/question_lengths.png)
+
 ## Проверки
 
 Команда .\.venv\Scripts\python.exe -m unittest -v запускает тесты. Они проверяют загрузку CSV, обработку сбоя сети, ответы кнопками и сохранение счёта.
